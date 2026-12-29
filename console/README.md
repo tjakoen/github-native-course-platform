@@ -1,19 +1,19 @@
 # 📋 Course Console
 
-[![Made with Claude](https://img.shields.io/badge/Made_with-Claude-D97757?logo=anthropic&logoColor=white)](https://tjakoen.github.io/notes/ten-times-zero)
-[![License: Apache 2.0](https://img.shields.io/badge/license-Apache_2.0-2ea44f)](LICENSE)
+[![Made with Claude](https://img.shields.io/badge/Made_with-Claude-D97757?logo=anthropic&logoColor=white)](https://portfolio.tjakoen.com/notes/ten-times-zero)
+[![License: Apache 2.0](https://img.shields.io/badge/license-Apache_2.0-2ea44f)](../LICENSE)
 ![Hosted on GitHub Pages](https://img.shields.io/badge/hosted-GitHub_Pages-2ea44f?logo=github)
 ![Data: none at rest](https://img.shields.io/badge/data_at_rest-none-2ea44f)
 ![Design system: GRAIN](https://img.shields.io/badge/design_system-GRAIN-2ea44f)
 
 > The hosted management and review surface of the GitHub-Native Course Platform (this repo). It reads your teacher repos' gradebooks **live from the GitHub API in your browser**, shows one review dashboard, and generates the prompts an AI runs to apply your decisions. You review and decide; the AI does the typing.
 
-The platform grades take-home and in-lab work with an AI, then *holds every AI grade for review*. This is where that review happens. AI-proposed grades and feedback show up in *grain* type; the moment you approve or edit one, it flips to *clean* type. Provenance is visible in the page itself, which is the one idea [GRAIN](https://tjakoen.github.io/grain) exists to make real.
+The platform grades take-home and in-lab work with an AI, then *holds every AI grade for review*. This is where that review happens. AI-proposed grades and feedback show up in *grain* type; the moment you approve or edit one, it flips to *clean* type. Provenance is visible in the page itself, which is the one idea [GRAIN](https://portfolio.tjakoen.com/grain) exists to make real.
 
 ## Try it without connecting anything (demo mode)
 
 Add **`?demo=1`** to the URL, or press **Open the demo** on the first-run screen:
-[tjakoen.github.io/github-native-course-platform/?demo=1](https://tjakoen.github.io/github-native-course-platform/?demo=1)
+[portfolio.tjakoen.com/github-native-course-platform/?demo=1](https://portfolio.tjakoen.com/github-native-course-platform/?demo=1)
 
 Demo mode runs the whole console on three invented classes generated in your browser from a fixed seed: gradebooks, AI feedback drafts with proposed scores and vibecode flags, student code and screenshots, attendance, audit reports, engine runs. There is no GitHub connection and no token.
 
@@ -82,4 +82,4 @@ Give **each teacher repo its own fine-grained personal access token**, scoped to
 Live, used to review real course grades. The deployed shell holds no data; the gradebooks it reads and the intents it files live in your teacher repos, and the token that reaches them lives only in your browser.
 
 ---
-🤖 **Built with Claude. I don't prompt and pray, I prompt and prove.** Every commit here is co-authored with an AI, on purpose. [How I actually work with AI, receipts and all →](https://tjakoen.github.io/notes/ten-times-zero)
+🤖 **Built with Claude. I don't prompt and pray, I prompt and prove.** Every commit here is co-authored with an AI, on purpose. [How I actually work with AI, receipts and all →](https://portfolio.tjakoen.com/notes/ten-times-zero)

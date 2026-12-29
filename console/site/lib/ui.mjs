@@ -17,7 +17,7 @@ export function openDrawer(innerHTML, guard) {
   const p = document.createElement("div"); p.className = "dp";
   p.innerHTML = "<button class='x' type='button' aria-label='Close'>×</button>" + innerHTML;
   d.append(p); document.body.append(d);
-  const close = () => { if (guard && guard() === false) return; try { d.close(); } catch (e) {} d.remove(); };
+  const close = () => { if (guard && guard() === false) return; try { d.close(); } catch { /* already closed */ } d.remove(); };
   p.querySelector(".x").onclick = close;
   d.addEventListener("cancel", e => { e.preventDefault(); close(); });   // Escape
   d.addEventListener("click", e => { if (e.target === d) close(); });     // click the dimmed backdrop
@@ -34,7 +34,7 @@ export function confirmExecute(action, word){
    "<input class='field__input' id='ceWord' autocomplete='off'>"+
    "<div style='display:flex;gap:var(--space-2);margin-top:10px'><button class='btn' data-size='sm' data-status='danger' id='ceOk' disabled>Execute</button><button class='btn' data-size='sm' data-variant='soft' id='ceNo'>Cancel</button></div>";
   document.body.append(d); d.showModal();
-  const restore=()=>{ try{ if(prev&&prev.focus)prev.focus(); }catch(e){} };
+  const restore=()=>{ try{ if(prev&&prev.focus)prev.focus(); }catch{ /* the element is gone */ } };
   const inp=d.querySelector("#ceWord"), ok=d.querySelector("#ceOk");
   inp.oninput=()=>{ ok.disabled=inp.value.trim()!==word; };
   ok.onclick=()=>{d.close();d.remove();restore();resolve(true);};

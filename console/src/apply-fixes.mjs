@@ -37,7 +37,7 @@ for (const sc of SECTIONS) {
   const dkey=r=>nnum(r.num)?"n:"+nnum(r.num):"name:"+nname(r.name);
   const toks=s=>nname(s).split(" ").filter(t=>t.length>=3);
   const sameStudent=(a,b)=>{const A=toks(a),B=toks(b);return A.some(t=>B.includes(t));};
-  for(const [cid,list] of cl){
+  for(const list of cl.values()){
     if(new Set(list.map(dkey)).size<=1) continue; // not split
     const distinctNums=[...new Set(list.map(r=>nnum(r.num)).filter(Boolean))];
     if(distinctNums.length===0) continue; // no number anywhere -> leave for roster

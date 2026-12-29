@@ -29,7 +29,7 @@ export function adoptLegacy(key,legacyKey){
  const old=read(legacyKey);
  if(!Object.keys(old).length) return cur;
  const merged={...old,...cur};
- if(Object.keys(merged).length!==Object.keys(cur).length){ try{ localStorage.setItem(key,JSON.stringify(merged)) }catch(e){} }
+ if(Object.keys(merged).length!==Object.keys(cur).length){ try{ localStorage.setItem(key,JSON.stringify(merged)) }catch{ /* storage full or blocked: keep the merged copy in memory */ } }
  return merged;
 }
 // Demo mode has no legacy state to inherit: its key never existed before.

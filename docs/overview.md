@@ -3,8 +3,8 @@
 A university coursework, quiz, and grading system that runs **entirely on
 GitHub**. There is no hosted app and no third-party LMS in the daily loop. The
 instructor drives everything from a private teacher repo's Actions tab; each
-student lives in their own repo. Grades sync out to Canvas as a single CSV at the
-very end.
+student lives in their own repo. Grades are delivered to Canvas by a push
+workflow, with a CSV export as the fallback.
 
 It has been built and run in production across several live university courses
 (front-end JS/React, Dart/Flutter, and HTML/CSS/JS), covering hundreds of student

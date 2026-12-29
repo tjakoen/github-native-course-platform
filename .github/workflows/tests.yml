@@ -1,0 +1,31 @@
+# The template's tests, the console's intent goldens and the grading regressions, plus lint.
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          submodules: recursive
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Lint
+        run: npx --yes oxlint@1.100.0 --deny-warnings
+      - name: Teacher template tests
+        run: node --test teacher-template/tools/tests/*.test.mjs
+      - name: Console intent goldens
+        run: node console/scripts/check-intents.mjs
+      - name: Console grading regressions
+        run: node console/scripts/check-review-readiness.mjs

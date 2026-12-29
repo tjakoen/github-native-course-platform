@@ -10,8 +10,8 @@ lives in [docs/architecture.md](docs/architecture.md) and the design notes
 
 A university coursework, quiz, and grading platform that runs entirely on GitHub
 Actions. The instructor drives everything from an Actions tab; students live in
-their own repo; grades sync out to an LMS (Canvas is the reference integration)
-as a single CSV at the end. Nothing is hosted.
+their own repo; grades are delivered to an LMS (Canvas is the reference integration)
+by a push workflow, with a CSV export as the fallback. Nothing is hosted.
 
 ## Repository layout
 
@@ -78,5 +78,7 @@ manual (demoting an org owner needs the `admin:org` scope).
   patterns, real email addresses and em dashes, and the **Public hygiene**
   workflow fails the build on a hit. Run it before pushing. When it fires on
   something legitimate, fix the text rather than widening the pattern.
+- The **Tests** workflow runs lint, the template tests, the intent goldens and the grading
+  regressions on every push. See [AUDIT.md](AUDIT.md) for the alignment checks.
 - Always `node --check` a changed `.mjs`; prefer a dry run before any write to a
   live gradebook or student repo.

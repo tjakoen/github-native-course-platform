@@ -1,0 +1,10 @@
+{
+  "ignorePatterns": ["**/vendor/**", "**/node_modules/**", "graphify-out/**"],
+  "rules": {
+    "no-unused-vars": ["error", { "caughtErrors": "none" }],
+    "unicorn/no-useless-fallback-in-spread": "off",
+    "unicorn/prefer-string-starts-ends-with": "off",
+    "unicorn/no-new-array": "off",
+    "unicorn/no-useless-spread": "off"
+  }
+}

@@ -1,16 +1,16 @@
 # 🎓 GitHub-Native Course Platform
 
-[![Made with Claude](https://img.shields.io/badge/Made_with-Claude-D97757?logo=anthropic&logoColor=white)](https://tjakoen.github.io/notes/ten-times-zero)
+[![Made with Claude](https://img.shields.io/badge/Made_with-Claude-D97757?logo=anthropic&logoColor=white)](https://portfolio.tjakoen.com/notes/ten-times-zero)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache_2.0-2ea44f)](LICENSE)
 ![Architecture: GitHub-native](https://img.shields.io/badge/architecture-GitHub--native-2ea44f)
 ![Hosted server: none](https://img.shields.io/badge/hosted_server-none-2ea44f)
 ![LMS: Canvas](https://img.shields.io/badge/LMS-Canvas-E13223)
 
-> A university coursework, quiz, and grading system that runs **entirely on GitHub** - no hosted app, no third-party LMS. The instructor drives everything from an Actions tab; students live in their own repo. Grades sync out to Canvas as a single CSV at the very end.
+> A university coursework, quiz, and grading system that runs **entirely on GitHub** - no hosted app, no third-party LMS. The instructor drives everything from an Actions tab; students live in their own repo. Grades are delivered to Canvas by a push workflow, with a CSV export as the fallback.
 
 Built and run in production across several live university courses (front-end JS/React, Dart/Flutter, and HTML/CSS/JS), covering hundreds of student repositories per term.
 
-**See it working, without setting anything up:** the Course Console has a [demo mode](https://tjakoen.github.io/github-native-course-platform/?demo=1) - the real app on three invented classes generated in your browser. No account, no token, no data of ours or yours involved.
+**See it working, without setting anything up:** the Course Console has a [demo mode](https://portfolio.tjakoen.com/github-native-course-platform/?demo=1) - the real app on three invented classes generated in your browser. No account, no token, no data of ours or yours involved.
 
 ## 📖 Documentation
 
@@ -33,7 +33,7 @@ This repo is the **overview** and the home of the **Course Console**. The two te
 | --- | --- | --- |
 | teacher-template/ | **[teacher-subjectcode-classcode-name](https://github.com/tjakoen/teacher-subjectcode-classcode-name)** | The instructor control center: Actions workflows + Node tooling + grader. Generic and config-driven - a real GitHub template. |
 | student-template/ | **[student-subjectcode-classcode-name](https://github.com/tjakoen/student-subjectcode-classcode-name)** | The student workspace: where a student reads material, submits, and sees grades. |
-| console/ | (this repo; formerly the standalone [grader-ui](https://github.com/tjakoen/grader-ui)) | The **Course Console**, hosted at [tjakoen.github.io/github-native-course-platform](https://tjakoen.github.io/github-native-course-platform/): a data-free Pages shell that reads the teacher repos live, runs the grading review and the attendance QR scanner, and emits the prompts an AI runs to apply decisions. Grade writes still go through human-reviewed intents; the scanner commits teacher-attested attendance batches directly. |
+| console/ | (this repo; formerly the standalone grader-ui) | The **Course Console**, hosted at [portfolio.tjakoen.com/github-native-course-platform](https://portfolio.tjakoen.com/github-native-course-platform/): a data-free Pages shell that reads the teacher repos live, runs the grading review and the attendance QR scanner, and emits the prompts an AI runs to apply decisions. Grade writes still go through human-reviewed intents; the scanner commits teacher-attested attendance batches directly. |
 
 ~~~bash
 # clone with both template submodules included
@@ -63,4 +63,4 @@ Both templates are real GitHub **templates** - click **Use this template** on ei
 Live and in production across multiple courses and sections. This is a sanitized public snapshot - the running instances, course content, and gradebooks stay private because they contain student data.
 
 ---
-🤖 **Built by [tjakoen](https://github.com/tjakoen) with Claude - I don't prompt and pray, I prompt and prove.** Every commit here is co-authored with an AI, on purpose. [How I actually work with AI, receipts and all →](https://tjakoen.github.io/notes/ten-times-zero)
+🤖 **Built by [tjakoen](https://github.com/tjakoen) with Claude - I don't prompt and pray, I prompt and prove.** Every change here was made with AI on purpose, and every commit carries my name. [How I actually work with AI, receipts and all →](https://portfolio.tjakoen.com/notes/ten-times-zero)

@@ -131,7 +131,7 @@ export async function loadSection(sc) {
     // Renamed repository URLs redirect. Confirm physical identity before treating
     // multiple names as separate workspaces; failed reads remain a hold.
     let physical = [];
-    try { physical = await Promise.all(repos.map(repo => ghJSON(`/repos/${sc.org}/${repo}`))); } catch {}
+    try { physical = await Promise.all(repos.map(repo => ghJSON(`/repos/${sc.org}/${repo}`))); } catch { /* unreadable repo: treated as not the same one below */ }
     const prefix = family ? `student-${family[1]}-${family[2]}-`.toLowerCase() : "";
     const first = physical[0];
     const canonical = first?.name?.toLowerCase();

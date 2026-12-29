@@ -26,8 +26,11 @@ jobs:
       - uses: actions/checkout@v5
         with:
           submodules: recursive
+          fetch-depth: 0
       - uses: actions/setup-node@v5
         with:
           node-version: 22
       - name: Scan for live identifiers and em dashes
-        run: node scripts/check-public-hygiene.mjs
+        env:
+          HYGIENE_DENY: ${{ secrets.HYGIENE_DENY }}
+        run: node scripts/check-public-hygiene.mjs --history

@@ -84,7 +84,7 @@ function settingsFormHTML(c,firstRun){
   "<div style='display:flex;gap:var(--space-2);align-items:center;flex-wrap:wrap;margin-top:6px'><button class='btn' data-size='sm' data-variant='soft' id='sClearCache'>Clear cached data</button> <span class='mut' id='sCacheMsg' style='font-size:12px'></span></div>"+
   (firstRun?"":DEMO_PITCH);
 }
-function wireSettingsForm(scope,c,close,firstRun){
+function wireSettingsForm(scope,c,close){
  // In demo mode the form is a single notice with one button, so none of the
  // real wiring below has anything to bind to.
  if(isDemo()){ const b=scope.querySelector("#leaveDemo"); if(b)b.onclick=()=>exitDemo(); return; }
@@ -140,7 +140,7 @@ function openSettings(firstRun){
  const c=loadConfig()||{repos:[],labels:{}};
  const guard=()=>{ if(firstRun&&!loadConfig()){const m=p.querySelector("#sMsg");if(m)m.textContent="Add at least one repo (URL + PAT), then Save.";return false;} return true; };
  const {panel:p,close}=openDrawer("<h3>Settings</h3>"+settingsFormHTML(c),guard);
- wireSettingsForm(p,c,close,firstRun);
+ wireSettingsForm(p,c,close);
 }
 
 // ---- demo mode chrome ----
@@ -517,7 +517,7 @@ function dashView(){
  };
  const loadOne=async key=>{
   try{ const s=await getSection(key); railHeld(key,heldUnreviewed(s)); const sc=findSc(key); const old=grid.querySelector("[data-dash='"+key.replace(/'/g,"")+"']"); if(sc&&old)old.replaceWith(cardFor(sc)); }
-  catch(e){}
+  catch(e){ console.warn("Could not load "+key,e); }
   paintInbox(); statusLine(null);
  };
  paintInbox();
@@ -682,7 +682,7 @@ function startTour(id,mode="demo"){
  try{
   sessionStorage.setItem("crumb:active",JSON.stringify({id,step:0,mode,frame:false}));
   window.crumb.setMode(mode);
- }catch(e){ try{ window.crumb.start(id); }catch(e2){} }
+ }catch(e){ try{ window.crumb.start(id); }catch(e2){ console.warn("Could not start the tour",e2); } }
 }
 document.addEventListener("click",e=>{ const t=e.target.closest&&e.target.closest("[data-tour]"); if(!t)return; e.preventDefault(); startTour(t.getAttribute("data-tour"),t.getAttribute("data-tour-mode")||"demo"); });
 
@@ -707,7 +707,7 @@ beforeEach(()=>{ setNav(); setTourButton(); if(detailKey){document.removeEventLi
  // save, which would steal focus from an open textarea), move focus to the main
  // content region. #main is never replaced (only its innerHTML), so focusing the
  // stable container survives the async content fill.
- const h=location.hash||"#/"; if(h!==lastFocusHash){ lastFocusHash=h; const m=$("#main"); if(m){ m.setAttribute("tabindex","-1"); try{m.focus({preventScroll:true});}catch(e){} } }
+ const h=location.hash||"#/"; if(h!==lastFocusHash){ lastFocusHash=h; const m=$("#main"); if(m){ m.setAttribute("tabindex","-1"); try{m.focus({preventScroll:true});}catch{ /* focus is a nicety */ } } }
 });
 
 let started=false;
@@ -769,7 +769,7 @@ function cellColor(pct){ return pct==null?"":"--pct:"+ (Math.round(pct*1000)/100
 // Repaint the current view on an OS scheme flip so anything else that reads the
 // scheme at render time (badges, tint) follows along; the heat cells recolor via
 // CSS regardless. Guarded so an explicit in-app theme choice is not overridden.
-try{ matchMedia("(prefers-color-scheme:dark)").addEventListener("change",()=>{ if(!localStorage.getItem("grain-color-scheme")) render(); }); }catch(e){}
+try{ matchMedia("(prefers-color-scheme:dark)").addEventListener("change",()=>{ if(!localStorage.getItem("grain-color-scheme")) render(); }); }catch{ /* storage blocked: keep the current theme */ }
 // review decisions now live in lib/decisions.mjs (same storage key + dkey shape)
 
 // ---- Flags card (in-class, on the Overview). Engine FLAGS.md + reports/FLAGGED.md,
@@ -1464,9 +1464,9 @@ const SENTKEY=isDemo()?"course-intent-sent-v1-demo":"course-intent-sent-v1";   /
 // contextual primary.
 if(!isDemo()) adoptLegacy(SENTKEY,"hau-intent-sent-v1");
 function sentMap(){ try{return JSON.parse(localStorage.getItem(SENTKEY)||"{}")}catch(e){return {}} }
-function markSent(section,kind,aid){ try{const m=sentMap();m[section+"|"+kind+"|"+(aid||"")]=new Date().toISOString();localStorage.setItem(SENTKEY,JSON.stringify(m));}catch(e){} }
+function markSent(section,kind,aid){ try{const m=sentMap();m[section+"|"+kind+"|"+(aid||"")]=new Date().toISOString();localStorage.setItem(SENTKEY,JSON.stringify(m));}catch{ /* storage blocked: the sent mark lasts this visit only */ } }
 function wasSent(section,kind,aid){ return !!sentMap()[section+"|"+kind+"|"+(aid||"")]; }
-function clearSent(section,aid){ try{const m=sentMap();const sfx="|"+(aid||"");for(const k of Object.keys(m))if(k.startsWith(section+"|")&&k.endsWith(sfx))delete m[k];localStorage.setItem(SENTKEY,JSON.stringify(m));}catch(e){} }
+function clearSent(section,aid){ try{const m=sentMap();const sfx="|"+(aid||"");for(const k of Object.keys(m))if(k.startsWith(section+"|")&&k.endsWith(sfx))delete m[k];localStorage.setItem(SENTKEY,JSON.stringify(m));}catch{ /* storage blocked: nothing saved to remove */ } }
 
 // transient status toast (bottom-centre): used for the review detail's otherwise
 // silent approve-and-advance so the reviewer gets confirmation without a popup.
@@ -1622,7 +1622,7 @@ function renderAI(s,w){
    "<button class='ovmenu__item' id='apprAll' role='menuitem'>Approve all unreviewed…</button>"+
    "<button class='ovmenu__item ovmenu__item--danger' id='reset' role='menuitem'>Reset decisions…</button>"+
   "</div></details>";
- const bar=el("div","card"); bar.dataset.pad="sm"; bar.dataset.surface="review:stage"; const pct=rows.length?Math.round(done/rows.length*100):0;
+ const bar=el("div","card"); bar.dataset.pad="sm"; bar.dataset.surface="review:stage";
  bar.innerHTML="<button class='btn' data-size='sm' data-variant='soft' data-tour='review-readiness' data-tour-mode='dev'>Review these changes</button>"+stepper+
   "<div class='revbar'>"+
    // the tally counts saved decisions PLUS rows the gradebook already holds a score
@@ -2021,6 +2021,6 @@ function showDeliver(s){
  if(!noop)wireSend(s,"deliver",null,txt,path=>drawerSent(s,path,"deliver",null));
 }
 
-function toggleTheme(){const r=document.documentElement;const cur=r.getAttribute("data-color-scheme")|| (matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");const next=cur==="dark"?"light":"dark";r.setAttribute("data-color-scheme",next);try{localStorage.setItem("grain-color-scheme",next);}catch(e){}/* persist to the same key theme-boot reads, so the choice survives a reload */render();}
+function toggleTheme(){const r=document.documentElement;const cur=r.getAttribute("data-color-scheme")|| (matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");const next=cur==="dark"?"light":"dark";r.setAttribute("data-color-scheme",next);try{localStorage.setItem("grain-color-scheme",next);}catch{ /* storage blocked: the theme lasts this visit only */ }/* persist to the same key theme-boot reads, so the choice survives a reload */render();}
 function avg(a){const v=a.filter(x=>x!=null);return v.length?v.reduce((x,y)=>x+y,0)/v.length:null}
 boot();

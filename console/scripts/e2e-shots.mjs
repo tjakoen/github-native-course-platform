@@ -62,7 +62,7 @@ async function stub(route) {
   const wantsRaw = accept.includes("raw");
   const m = p.match(/^\/repos\/([^/]+)\/([^/]+)(\/.*)?$/);
   if (!m) return route.fulfill({ status: 404, body: "{}" });
-  const [, org, repo, rest0] = m; const rest = rest0 || "";
+  const [, , repo, rest0] = m; const rest = rest0 || "";
   const rp = REPOS.find(r => r.repo === repo);
   if (!rp) return route.fulfill({ status: 404, body: "{}" });
   const section = rp.section;
@@ -113,7 +113,7 @@ await ctx.addInitScript(() => {
     { url: "github.com/COURSE-ORG-A/teacher-6xxx-0001-tjakoen", token: "fake" },
     { url: "github.com/COURSE-ORG-A/teacher-6xxx-0002-tjakoen", token: "fake" },
     { url: "github.com/COURSE-ORG-C/teacher-6xxx-0003-tjakoen", token: "fake" },
-  ], labels: { "6xxx": "Application Development", "6xxx": "Intro to Web" } }));
+  ], labels: { "6xxx": "Intro to Web" } }));
 });
 const page = await ctx.newPage();
 const shot = async (name, full) => { await page.waitForTimeout(900); await page.screenshot({ path: `${OUT}/${name}.png`, fullPage: !!full }); console.log("shot", name); };
@@ -263,7 +263,7 @@ await dctx.addInitScript(() => {
   localStorage.setItem("grader-ui-config-v1", JSON.stringify({ repos: [
     { url: "github.com/COURSE-ORG-A/teacher-6xxx-0001-tjakoen", token: "fake" },
     { url: "github.com/COURSE-ORG-C/teacher-6xxx-0003-tjakoen", token: "fake" },
-  ], labels: { "6xxx": "Application Development", "6xxx": "Intro to Web" } }));
+  ], labels: { "6xxx": "Intro to Web" } }));
 });
 const dpage = await dctx.newPage();
 await dpage.goto("http://localhost:8931/#/c/6xxx-0001/gradebook");

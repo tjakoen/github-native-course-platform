@@ -31,7 +31,7 @@ const live=new Map();
 async function pool(items,n,fn){const q=items.slice();await Promise.all(Array.from({length:n},async()=>{while(q.length)await fn(q.shift())}));}
 await pool(uniq,8,async b=>{
   const j=await ghJson(`/repos/${b.org}/${b.repo}/contents/student.json`);
-  if(j&&j.content){try{const o=JSON.parse(Buffer.from(j.content,"base64").toString("utf8"));live.set(b.org+"/"+b.repo,o);}catch{}}
+  if(j&&j.content){try{const o=JSON.parse(Buffer.from(j.content,"base64").toString("utf8"));live.set(b.org+"/"+b.repo,o);}catch{ /* unparseable student.json counts as blank */ }}
 });
 
 let md=["# Blank-identity rows that carry a grade","",`Generated ${new Date().toISOString()}.`,"",
